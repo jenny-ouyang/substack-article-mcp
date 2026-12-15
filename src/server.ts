@@ -237,6 +237,8 @@ server.tool(
       markdown += `URL: ${article.canonicalUrl}\n`;
       markdown += `Engagement: ${article.likes} likes, ${article.comments} comments, ${article.restacks} restacks\n`;
       if (article.wordCount) markdown += `Word count: ${article.wordCount}\n`;
+      if (article.seoTitle) markdown += `SEO Title: ${article.seoTitle}\n`;
+      if (article.seoDescription) markdown += `SEO Description: ${article.seoDescription}\n`;
       markdown += "\n---\n\n";
 
       if (article.bodyHtml) {

@@ -26,8 +26,8 @@ rebuild .mcpb"). **Zero commits in the last 90 days** (all 19 commits fall
 
 **Known-broken — do NOT recommend this as a working MCP without re-verifying** (per
 Jenny's notes, as of the 2026-03-15 state):
-1. **Does not load/install cleanly.** Treat a fresh `npx` / `.mcpb` install as
-   unproven until re-tested.
+1. **Loaded cleanly in a 2026-10-18 smoke test of npm 0.8.3** (stdio, fresh HOME). Install
+   flows and auth are still unproven.
 2. **The published npm package description is wrong/misleading.** The `package.json`
    description here reads correctly, but what is (or was) live on npm did not match —
    verify against the actual npm registry listing before trusting it.
@@ -45,17 +45,12 @@ state, NOT a fresh test result. Re-verification steps are in Open questions.
   memory referenced a "v0.7.1 .mcpb" — the repo on disk is newer, at 0.8.2. Trust
   the repo, and re-verify what is actually published.)
 
-**Uncommitted in-flight work (leave alone):** the working tree has 3 modified files
-(`package.json` → 0.8.3, `src/client.ts`, `src/server.ts`) adding `seoTitle` /
-`seoDescription` to `get_article`, plus untracked `.DS_Store` and a re-added
-`Substack Article MCP.zip`. This is someone's unfinished 0.8.3 change — do not
-commit, revert, or build on it without asking.
+**0.8.3 source (2026-12-15, issue #1):** the working-tree change was committed. It adds `seoTitle` / `seoDescription` to `get_article` and bumps `package.json` to `0.8.3`. A build of this source matches the published npm 0.8.3 `dist` file for file (checked 2026-12-15; the only extra file in the npm tarball is a stale `dist/setup-cli.js` that no code imports). `manifest.json` and the `.mcpb` are still 0.8.2. A smoke test of the published 0.8.3 on 2026-10-18 (fresh HOME, stdio) loaded cleanly with 9 tools, so "loads cleanly" is proven. Login, `install --claude-code`, `install --cursor` and a paid `get_article` are still untested.
 
 ## Rules (read before acting)
 1. **Do not present this MCP as working.** It is known-broken as of 2026-03-15.
    Any "it works" claim must come from a fresh install + auth test you actually ran.
-2. **Leave the dirty tree alone.** The uncommitted 0.8.3 SEO-field work is in-flight;
-   do not sweep it into a commit or revert it.
+2. **Keep the untracked `.DS_Store` and `Substack Article MCP.zip` out of commits.**
 3. **Never commit a real Substack cookie.** Auth is a `substack.sid` (+ `substack.lli`
    for paid) cookie stored in `~/.substack-article-mcp/auth.json` or passed via the
    `SUBSTACK_COOKIE` env var — never in the repo.
