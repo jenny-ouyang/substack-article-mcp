@@ -18,7 +18,7 @@ Stack: TypeScript (ESM) + `@modelcontextprotocol/sdk` ^1.26 + `cheerio` (HTML→
 via `tsc`.
 
 ## Status (updated: 2026-07-06)
-**Staleness verdict: DORMANT since 2026-03-15 → treat as OUTDATED / KNOWN-BROKEN.**
+**Staleness verdict: dormant since 2026-03-15 (source committed 2026-12-15). Treat auth and install flows as unproven.**
 
 Evidence: last commit `2a5ad47` on 2026-03-15 ("chore: bump manifest to 0.8.2,
 rebuild .mcpb"). **Zero commits in the last 90 days** (all 19 commits fall
@@ -39,16 +39,16 @@ These are date-stamped claims from Jenny's memory + the repo's frozen 2026-03-15
 state, NOT a fresh test result. Re-verification steps are in Open questions.
 
 **Version state is inconsistent across the repo (documented, not fixed):**
-- `package.json` (committed) = `0.8.2`; working tree bumps it to `0.8.3` (uncommitted).
+- `package.json` = `0.8.3` (committed 2026-12-15).
 - `manifest.json` (the `.mcpb` bundle descriptor) = `0.8.2`.
 - `substack-article-mcp.mcpb` was built 2026-03-15; it is the 0.8.2 bundle. (Jenny's
   memory referenced a "v0.7.1 .mcpb" — the repo on disk is newer, at 0.8.2. Trust
   the repo, and re-verify what is actually published.)
 
-**0.8.3 source (2026-12-15, issue #1):** the working-tree change was committed. It adds `seoTitle` / `seoDescription` to `get_article` and bumps `package.json` to `0.8.3`. A build of this source matches the published npm 0.8.3 `dist` file for file (checked 2026-12-15; the only extra file in the npm tarball is a stale `dist/setup-cli.js` that no code imports). `manifest.json` and the `.mcpb` are still 0.8.2. A smoke test of the published 0.8.3 on 2026-10-18 (fresh HOME, stdio) loaded cleanly with 9 tools, so "loads cleanly" is proven. Login, `install --claude-code`, `install --cursor` and a paid `get_article` are still untested.
+**0.8.3 source (2026-12-15, issue #1):** the working-tree change was committed. It adds `seoTitle` / `seoDescription` to `get_article` and bumps `package.json` to `0.8.3`. A build of this source matches the published npm 0.8.3 `dist` file for file (checked 2026-12-15; the only extra file in the npm tarball is a stale `dist/setup-cli.js` that no code imports). `manifest.json` and the `.mcpb` are still 0.8.2. A smoke test of the published 0.8.3 on 2026-10-18 (fresh HOME, stdio) loaded cleanly with 9 tools, so it loaded cleanly in that one test. Login, `install --claude-code`, `install --cursor` and a paid `get_article` are still untested.
 
 ## Rules (read before acting)
-1. **Do not present this MCP as working.** It is known-broken as of 2026-03-15.
+1. **Do not present this MCP as working.** Auth and installs are unproven (known-broken per 2026-03-15 notes; one load test passed 2026-10-18).
    Any "it works" claim must come from a fresh install + auth test you actually ran.
 2. **Keep the untracked `.DS_Store` and `Substack Article MCP.zip` out of commits.**
 3. **Never commit a real Substack cookie.** Auth is a `substack.sid` (+ `substack.lli`
@@ -94,7 +94,7 @@ No `_index.md` files: `src/` and `dist/` are code dirs, not agent-navigable hubs
 ## Gotchas
 1. **Known-broken (2026-03-15).** Install, npm description, and `.mcpb` auth all
    suspect. Verify before recommending.
-2. **Version drift** — `package.json` (0.8.2 committed / 0.8.3 working), `manifest.json`
+2. **Version drift** — `package.json` (0.8.3 committed; manifest and .mcpb still 0.8.2), `manifest.json`
    (0.8.2), and the built `.mcpb` (0.8.2) can disagree. Check all three before a release.
 3. **`.mcpb` is 33 MB** — a git-committed binary. Rebuilds are release events.
 4. **Running `npx -y substack-article-mcp` with no args starts the stdio server** and
@@ -125,7 +125,7 @@ No `_index.md` files: `src/` and `dist/` are code dirs, not agent-navigable hubs
 - 2026-03-15: bumped `manifest.json` to 0.8.2, rebuilt `.mcpb` (`2a5ad47`) — last commit.
 - 2026-03-15: added video transcript + media fields to `get_article` (`3df3629`).
 - 2026-02..03: substack_login tool, optional-auth/per-client install, mcpb bundling.
-- (uncommitted) 0.8.3 work-in-progress adding SEO title/description to `get_article`.
+- 0.8.3: SEO title/description in `get_article` (committed 2026-12-15).
 
 ## Open questions (verification steps — nothing here is confirmed working)
 - **Does it install cleanly today?** Run `npx -y substack-article-mcp install
@@ -135,7 +135,7 @@ No `_index.md` files: `src/` and `dist/` are code dirs, not agent-navigable hubs
 - **Why does `.mcpb` auth fail?** Confirm whether Claude Desktop substitutes
   `${user_config.substack_cookie}` into `SUBSTACK_COOKIE` at launch, then whether
   `src/auth.ts` (`loadAuth`, line ~60) reads it. Reproduce with a real cookie.
-- **Ship the 0.8.3 dirty work or discard it?** (SEO fields in `get_article`.)
+- ~~Ship the 0.8.3 dirty work or discard it?~~ Committed 2026-12-15 (issue #1).
 
 ## Environment
 - Local Mac, `~/Documents/apps/substack-article-mcp/`
