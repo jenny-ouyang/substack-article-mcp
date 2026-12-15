@@ -16,6 +16,8 @@ export interface SubstackArticle {
   likes: number;
   comments: number;
   restacks: number;
+  seoTitle?: string;
+  seoDescription?: string;
 }
 
 export interface SubstackArticleFull extends SubstackArticle {
@@ -168,6 +170,8 @@ function normalizePost(raw: Record<string, unknown>): SubstackArticle {
     likes: (raw["reaction_count"] as number) || 0,
     comments: (raw["comment_count"] as number) || 0,
     restacks: (raw["restacks"] as number) || 0,
+    seoTitle: (raw["search_engine_title"] as string) || undefined,
+    seoDescription: (raw["search_engine_description"] as string) || undefined,
   };
 }
 
