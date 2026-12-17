@@ -248,7 +248,8 @@ export async function getArticle(
   let bodyHtml = (raw["body_html"] as string) || "";
   const truncatedBodyText = raw["truncated_body_text"] as string | undefined;
   const wordCount = raw["wordcount"] as number | undefined;
-  const isPaid = (raw["audience"] as string) === "only_paid";
+  // Every audience but "everyone" cuts the public body: paid, founding, and the freewall (only_subscribers, only_free).
+  const isPaid = ["only_paid", "founding", "only_subscribers", "only_free"].includes(raw["audience"] as string);
   const slug = (raw["slug"] as string) || slugOrId;
 
   const likelyTruncated =
